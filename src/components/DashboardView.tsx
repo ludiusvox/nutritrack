@@ -6,6 +6,7 @@
 import React from 'react';
 import { Menu, Moon, Sun, Camera, Calculator, Activity, Trash2, Heart, ShieldAlert, Award, Sliders } from 'lucide-react';
 import { LogEntry } from '../types';
+import { Capacitor } from '@capacitor/core';
 
 interface DashboardViewProps {
   logs: LogEntry[];

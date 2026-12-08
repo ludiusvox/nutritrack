@@ -8,8 +8,6 @@ import { Home, Camera, Clipboard, Calendar, Sliders, Info, Sparkles } from 'luci
 import { App as CapApp } from '@capacitor/app';
 import { LogEntry, Activity, SyncSettings, MifflinInputs, BodyFatInputs, FastingConfig, WeeklyCalorieStats } from './types';
 import {
-  INITIAL_LOGS,
-  INITIAL_ACTIVITIES,
   INITIAL_SYNC_SETTINGS,
   INITIAL_MIFFLIN_INPUTS,
   INITIAL_BODY_FAT_INPUTS,

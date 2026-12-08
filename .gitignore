@@ -8,3 +8,24 @@ coverage/
 !.env.example
 deployment_cert.der
 nutritrack-release.jks
+
+# Signing material — never track (see android/keystore.properties.example)
+*.jks
+*.keystore
+keystore.properties
+
+# IDE / build output
+.idea/
+
+# Release artifacts at repo root (published on GitHub Releases, not in git)
+/nutritrack-v*.apk
+/nutritrack-v*.aab
+/nutritrack.apk
+/nutritrack.zip
+/output.zip
+
+# Scratch / dev leftovers
+/test.txt
+/stable diffusion
+/pixel10_*.png
+/pepk.jar

@@ -68,6 +68,15 @@ export default function DiaryView({ logs, onDeleteLog, targetCalories = 2500, on
     return report;
   };
 
+  // CSV-safe field: neutralizes spreadsheet formula injection (=, +, -, @ leading chars;
+  // leading whitespace is trimmed before the test so " =cmd" can't slip through)
+  // and quotes fields containing commas/quotes/newlines (en-US locale dates contain commas).
+  const csvField = (value: unknown): string => {
+    let s = String(value ?? '');
+    if (/^[=+\-@\t\r]/.test(s.trimStart())) s = "'" + s;
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+
   const generateCSVReport = (): string => {
     const headers = ['Date', 'Time', 'Meal Type', 'Name', 'Calories', 'Carbs(g)', 'Protein(g)', 'Fat(g)', 'Caffeine(mg)', 'Nicotine(mg)'];
     const rows = logs.map(log => {
@@ -83,9 +92,9 @@ export default function DiaryView({ logs, onDeleteLog, targetCalories = 2500, on
         log.fat,
         log.caffeineMg || 0,
         log.nicotineMg || 0
-      ].join(',');
+      ].map(csvField).join(',');
     });
-    return [headers.join(','), ...rows].join('\n');
+    return [headers.map(csvField).join(','), ...rows].join('\n');
   };
 
   const handleCopyToClipboard = () => {

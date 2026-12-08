@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">NutriTrack</string>
     <string name="title_activity_main">NutriTrack</string>
-    <string name="package_name">com.nutritrack.app</string>
-    <string name="custom_url_scheme">com.nutritrack.app</string>
+    <string name="package_name">com.nutritrack.official</string>
+    <string name="custom_url_scheme">com.nutritrack.official</string>
 </resources>
